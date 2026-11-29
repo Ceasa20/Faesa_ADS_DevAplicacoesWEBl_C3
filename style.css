@@ -82,3 +82,47 @@ button:focus-visible, input:focus-visible {
   min-height: 3em;
 }
 
+/* Flexbox organiza os dois personagens lado a lado. */
+.arena {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  padding: 15px;
+  background-color: #3c503b;
+}
+
+.personagem {
+  width: 45%;
+  padding: 10px;
+  background-color: #303030;
+  border: 1px solid #999999;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.emoji {
+  margin: 15px 0;
+  font-size: 70px;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Em telas pequenas, cada personagem ocupa uma linha. */
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
+  }
+
+  .arena {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .personagem {
+    width: 100%;
+  }
+}

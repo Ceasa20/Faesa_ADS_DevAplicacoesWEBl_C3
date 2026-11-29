@@ -1,4 +1,3 @@
 # Dragon Fail
 
-
-Formulário, validação do nome, troca de tela e botão de voltar. Ainda sem batalha.
+Uma batalha com ataque, defesa, habilidade, poções e reinício.

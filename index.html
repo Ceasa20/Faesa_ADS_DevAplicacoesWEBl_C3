@@ -12,7 +12,7 @@
     <header>
       <p>UMA AVENTURA NOSTÁLGICA</p>
       <h1>Dragon Fail</h1>
-      <p>Uma espada. Três desafios. Um vale para proteger.</p>
+      <p>Uma espada. Um desafio. Um vale para proteger.</p>
     </header>
 
     <section id="inicio">
@@ -21,8 +21,17 @@
         Um dragão despertou nas ruínas. Atravesse a floresta e derrote
         seus guardiões para devolver a paz ao vale.
       </p>
+
       <h3>Como jogar</h3>
-      <p>O objetivo será derrotar os inimigos e salvar o vale.</p>
+      <ul>
+        <li>Derrote o slime para vencer.</li>
+        <li>Atacar causa 20 de dano.</li>
+        <li>Defender reduz o próximo ataque do inimigo pela metade.</li>
+        <li>A chama arcana causa 35 de dano e pode ser usada uma vez por batalha.</li>
+        <li>Você tem três poções. Cada uma recupera até 30 de vida.</li>
+        <li>O inimigo ataca depois de cada ação, se ainda estiver vivo.</li>
+      </ul>
+
       <form id="formulario" novalidate>
         <label for="nome">Como se chama seu herói?</label>
         <input id="nome" name="nome" type="text" maxlength="20"
@@ -32,11 +41,34 @@
       </form>
     </section>
 
-    <section id="jogo" aria-label="Aventura" hidden>
-      <h2>Seu herói está pronto</h2>
-      <p id="mensagem" role="status"></p>
-      <p>A batalha será adicionada na próxima etapa.</p>
-      <button id="reiniciar" type="button">Voltar ao início</button>
+    <section id="jogo" aria-label="Combate" hidden>
+      <h2>Batalha contra o slime</h2>
+
+      <div class="arena">
+        <div class="personagem">
+          <h3 id="nomeHeroi">Herói</h3>
+          <p>Vida: <span id="vidaHeroi">100</span>/100</p>
+          <p class="emoji" aria-hidden="true">🧙‍♂️</p>
+        </div>
+
+        <div class="personagem">
+          <h3 id="nomeInimigo">Slime da floresta</h3>
+          <p>Vida: <span id="vidaInimigo">40</span></p>
+          <p id="figuraInimigo" class="emoji" aria-hidden="true">🟢</p>
+        </div>
+      </div>
+
+      <p>Poções restantes: <span id="pocoes">3</span></p>
+      <p id="mensagem" role="status">Escolha uma ação.</p>
+
+      <div class="botoes">
+        <button id="atacar" type="button">Atacar</button>
+        <button id="defender" type="button">Defender</button>
+        <button id="habilidade" type="button">Chama arcana</button>
+        <button id="pocao" type="button">Beber poção</button>
+      </div>
+
+      <button id="reiniciar" type="button">Recomeçar aventura</button>
     </section>
 
     <footer>
