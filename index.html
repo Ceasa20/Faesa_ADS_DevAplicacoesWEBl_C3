@@ -12,7 +12,7 @@
     <header>
       <p>UMA AVENTURA NOSTÁLGICA</p>
       <h1>Dragon Fail</h1>
-      <p>Uma espada. Um desafio. Um vale para proteger.</p>
+      <p>Uma espada. Três desafios. Um vale para proteger.</p>
     </header>
 
     <section id="inicio">
@@ -24,12 +24,13 @@
 
       <h3>Como jogar</h3>
       <ul>
-        <li>Derrote o slime para vencer.</li>
+        <li>Derrote os três inimigos para vencer.</li>
         <li>Atacar causa 20 de dano.</li>
         <li>Defender reduz o próximo ataque do inimigo pela metade.</li>
         <li>A chama arcana causa 35 de dano e pode ser usada uma vez por batalha.</li>
         <li>Você tem três poções. Cada uma recupera até 30 de vida.</li>
         <li>O inimigo ataca depois de cada ação, se ainda estiver vivo.</li>
+        <li>Entre batalhas, você recupera até 20 de vida. O limite é 100.</li>
       </ul>
 
       <form id="formulario" novalidate>
@@ -42,7 +43,7 @@
     </section>
 
     <section id="jogo" aria-label="Combate" hidden>
-      <h2>Batalha contra o slime</h2>
+      <h2 id="fase">Desafio 1 de 3</h2>
 
       <div class="arena">
         <div class="personagem">
@@ -68,6 +69,7 @@
         <button id="pocao" type="button">Beber poção</button>
       </div>
 
+      <button id="proximo" type="button" hidden>Próximo desafio</button>
       <button id="reiniciar" type="button">Recomeçar aventura</button>
     </section>
 

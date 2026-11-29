@@ -1,3 +1,4 @@
 # Dragon Fail
 
-Uma batalha com ataque, defesa, habilidade, poções e reinício.
+Três desafios, recuperação entre fases, progresso e vitória final.
+

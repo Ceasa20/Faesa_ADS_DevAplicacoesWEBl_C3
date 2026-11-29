@@ -2,6 +2,7 @@
 let vidaHeroi = 100;
 let vidaInimigo = 40;
 let ataqueInimigo = 10;
+let fase = 1;
 let pocoes = 3;
 let habilidadeUsada = false;
 let batalhaTerminou = false;
@@ -24,16 +25,34 @@ function iniciarJogo(evento) {
 }
 
 function prepararFase() {
-  vidaInimigo = 40;
-  ataqueInimigo = 10;
+  // Cada fase tem um inimigo com vida e ataque diferentes.
+  if (fase === 1) {
+    vidaInimigo = 40;
+    ataqueInimigo = 10;
+    document.getElementById('nomeInimigo').textContent = 'Slime da floresta';
+    document.getElementById('figuraInimigo').textContent = '🟢';
+  } else if (fase === 2) {
+    vidaInimigo = 60;
+    ataqueInimigo = 15;
+    document.getElementById('nomeInimigo').textContent = 'Guardião de pedra';
+    document.getElementById('figuraInimigo').textContent = '🗿';
+  } else {
+    vidaInimigo = 90;
+    ataqueInimigo = 20;
+    document.getElementById('nomeInimigo').textContent = 'Dragão das brasas';
+    document.getElementById('figuraInimigo').textContent = '🐉';
+  }
+
   habilidadeUsada = false;
   batalhaTerminou = false;
+  document.getElementById('proximo').hidden = true;
   document.getElementById('mensagem').textContent = 'Sua vez! Escolha uma ação.';
   atualizarTela();
 }
 
 function atualizarTela() {
   // Mostra os valores das variáveis na página.
+  document.getElementById('fase').textContent = 'Desafio ' + fase + ' de 3';
   document.getElementById('vidaHeroi').textContent = vidaHeroi;
   document.getElementById('vidaInimigo').textContent = vidaInimigo;
   document.getElementById('pocoes').textContent = pocoes;
@@ -78,7 +97,12 @@ function terminarTurno(defendeu) {
     vidaInimigo = 0;
     batalhaTerminou = true;
 
-    document.getElementById('mensagem').textContent += 'Vitória! Você derrotou o slime!';
+    if (fase === 3) {
+      document.getElementById('mensagem').textContent += 'Vitória! Você salvou o vale!';
+    } else {
+      document.getElementById('mensagem').textContent += 'Inimigo derrotado! Vá para o próximo desafio.';
+      document.getElementById('proximo').hidden = false;
+    }
   } else {
     // O inimigo responde somente se sobreviveu à ação do herói.
     let dano = ataqueInimigo;
@@ -97,9 +121,19 @@ function terminarTurno(defendeu) {
   if (batalhaTerminou) document.getElementById('reiniciar').focus();
 }
 
+function proximaFase() {
+  if (!batalhaTerminou || vidaInimigo > 0 || vidaHeroi === 0 || fase === 3) return;
+  fase = fase + 1;
+  vidaHeroi = vidaHeroi + 20;
+  if (vidaHeroi > 100) vidaHeroi = 100;
+  prepararFase();
+  document.getElementById('atacar').focus();
+}
+
 function reiniciarJogo() {
   // Reinicia a partida sem recarregar a página.
   vidaHeroi = 100;
+  fase = 1;
   pocoes = 3;
   habilidadeUsada = false;
   batalhaTerminou = false;
@@ -115,4 +149,5 @@ document.getElementById('atacar').addEventListener('click', atacar);
 document.getElementById('defender').addEventListener('click', defender);
 document.getElementById('habilidade').addEventListener('click', usarHabilidade);
 document.getElementById('pocao').addEventListener('click', usarPocao);
+document.getElementById('proximo').addEventListener('click', proximaFase);
 document.getElementById('reiniciar').addEventListener('click', reiniciarJogo);
