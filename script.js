@@ -30,17 +30,17 @@ function prepararFase() {
     vidaInimigo = 40;
     ataqueInimigo = 10;
     document.getElementById('nomeInimigo').textContent = 'Slime da floresta';
-    document.getElementById('figuraInimigo').textContent = '🟢';
+    document.getElementById('imagemInimigo').src = 'imagens/slime.png';
   } else if (fase === 2) {
     vidaInimigo = 60;
     ataqueInimigo = 15;
     document.getElementById('nomeInimigo').textContent = 'Guardião de pedra';
-    document.getElementById('figuraInimigo').textContent = '🗿';
+    document.getElementById('imagemInimigo').src = 'imagens/elemental.png';
   } else {
     vidaInimigo = 90;
     ataqueInimigo = 20;
     document.getElementById('nomeInimigo').textContent = 'Dragão das brasas';
-    document.getElementById('figuraInimigo').textContent = '🐉';
+    document.getElementById('imagemInimigo').src = 'imagens/dragao.png';
   }
 
   habilidadeUsada = false;

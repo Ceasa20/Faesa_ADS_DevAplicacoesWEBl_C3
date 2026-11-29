@@ -126,3 +126,35 @@ button:focus-visible, input:focus-visible {
     width: 100%;
   }
 }
+
+/* A arena usa uma imagem original como fundo. */
+.arena {
+  background-image: url('imagens/arena.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Mostra somente a parte esquerda da imagem com os dois guerreiros. */
+.recorte-heroi {
+  width: 150px;
+  height: 190px;
+  overflow: hidden;
+  margin: auto;
+}
+
+.recorte-heroi img {
+  display: block;
+  width: 330px;
+  height: auto;
+}
+
+.retrato {
+  width: 180px;
+  max-width: 100%;
+  height: 190px;
+  object-fit: contain;
+}
+
+a {
+  color: #ffbe60;
+}
