@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dragon Fail</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <main>
@@ -22,7 +23,20 @@
       </p>
       <h3>Como jogar</h3>
       <p>O objetivo será derrotar os inimigos e salvar o vale.</p>
-      <p>O formulário e o combate serão adicionados nas próximas etapas.</p>
+      <form id="formulario" novalidate>
+        <label for="nome">Como se chama seu herói?</label>
+        <input id="nome" name="nome" type="text" maxlength="20"
+          placeholder="Digite seu nome" aria-describedby="erro">
+        <button type="submit">Começar aventura</button>
+        <p id="erro" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="jogo" aria-label="Aventura" hidden>
+      <h2>Seu herói está pronto</h2>
+      <p id="mensagem" role="status"></p>
+      <p>A batalha será adicionada na próxima etapa.</p>
+      <button id="reiniciar" type="button">Voltar ao início</button>
     </section>
 
     <footer>
